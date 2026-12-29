@@ -1,0 +1,124 @@
+; Commands the server runs by itself on every map, a few seconds after it starts and after AutoExec. One per line, only set commands.
+; Save this file, then restart the server. Lines that start with ; are ignored. The tick rate is in server.txt.
+;
+; AutoExec changes the game's original weapons, and promod's own shots only take that over after the first map change.
+; These lines set promod's shots directly, so the first map plays like all the others.
+; CollisionRadius and CollisionHeight are the hitbox: how wide and high a shot is when the server checks for a hit.
+; Disc, mortar, rocket pod and buckler are Merc's sizes from 2022, picked by James on Dec 23, 2026.
+
+; ---- Disc
+set promod_v1rc7.promodProjectileSpinfusor CollisionRadius 35
+set promod_v1rc7.promodProjectileSpinfusor CollisionHeight 25
+; False: the game's own buckler rule for shots. BucklerDeflect in server.txt is what bounces discs back
+set promod_v1rc7.promodProjectileSpinfusor bDeflectable False
+
+; ---- Mortar
+set promod_v1rc7.promodProjectileMortar CollisionRadius 65
+set promod_v1rc7.promodProjectileMortar CollisionHeight 65
+set promod_v1rc7.promodProjectileMortar bDeflectable False
+set promod_v1rc7.promodProjectileMortar damageAmt 126
+; Explosion: damage, size and push
+set promod_v1rc7.promodProjectileMortar radiusDamageAmt 125
+set promod_v1rc7.promodProjectileMortar radiusDamageSize 1200
+set promod_v1rc7.promodProjectileMortar radiusDamageMomentum 70000
+; Seconds until it can explode
+set promod_v1rc7.promodProjectileMortar FuseTimer 1
+
+; ---- Grenade launcher
+set promod_v1rc7.promodProjectileGrenadeLauncher CollisionRadius 18
+set promod_v1rc7.promodProjectileGrenadeLauncher CollisionHeight 18
+; Explosion: damage and push
+set promod_v1rc7.promodProjectileGrenadeLauncher radiusDamageAmt 44
+set promod_v1rc7.promodProjectileGrenadeLauncher radiusDamageMomentum 325000
+
+; ---- Buckler
+set promod_v1rc7.promodProjectileBuckler CollisionRadius 50
+set promod_v1rc7.promodProjectileBuckler CollisionHeight 50
+set promod_v1rc7.promodProjectileBuckler damageAmt 25
+
+; ---- Hand grenade
+; Explosion damage
+set promod_v1rc7.promodProjectileHandGrenade radiusDamageAmt 35
+; Push of the explosion, from James's list, Dec 23, 2026 (was 80000)
+set promod_v1rc7.promodProjectileHandGrenade radiusDamageMomentum 280000
+
+; ---- Rocket pod
+; Damage: a direct hit, and the explosion
+set promod_v1rc7.promodProjectileRocketPod damageAmt 22
+set promod_v1rc7.promodProjectileRocketPod radiusDamageAmt 22
+set promod_v1rc7.promodProjectileRocketPod CollisionRadius 44
+set promod_v1rc7.promodProjectileRocketPod CollisionHeight 44
+set promod_v1rc7.promodProjectileRocketPod bDeflectable True
+; How far it can turn, in degrees a second
+set promod_v1rc7.promodProjectileRocketPod maxAnglePerSecond 120
+; Seconds until it is armed
+set promod_v1rc7.promodProjectileRocketPod armingPeriod 0.1
+
+; ---- Sniper rifle
+; Damage, and how many times that for a hit on the head
+set promod_v1rc7.promodProjectileSniperRifle damageAmt 15
+set promod_v1rc7.promodSniperProjectileDamageType headDamageModifier 6.6
+; Push. Below 0 pulls the target towards the shooter
+set promod_v1rc7.promodProjectileSniperRifle knockback -150000
+; How much of the push living players feel, from 0 to 1
+set promod_v1rc7.promodProjectileSniperRifle knockbackAliveScale 1
+; Seconds the shot lasts
+set promod_v1rc7.promodProjectileSniperRifle LifeSpan 5
+
+; ---- Chaingun
+; Damage of each bullet
+set promod_v1rc7.promodProjectileChaingun damageAmt 3
+set promod_v1rc7.promodProjectileChaingun bDeflectable False
+set promod_v1rc7.promodProjectileChaingun knockback 10000
+set promod_v1rc7.promodProjectileChaingun knockbackAliveScale 1
+
+; ---- Plasma
+; Speed after it has ignited
+set promod_v1rc7.promodProjectilePlasma postIgnitionVelocity 5000
+
+; ---- Chaingun spread, blaster, tank and catapult: picked by James on Dec 23, 2026
+; How far bullets stray, in degrees: at first, and when the gun is hot
+set meta_cracked.WeaponReplication cg_minSpread 0
+set meta_cracked.WeaponReplication cg_maxSpread 0
+; Blaster: shots a second. It is free to fire, as before: Merc's energy cost (2 for each pellet) is left out
+set promod_v1rc7.promod BlasterRoundsPerSecond 1.4
+; The same again for the blaster itself, or it goes back to 1.2 after a speed pack
+set EquipmentClasses.WeaponBlaster roundsPerSecond 1.4
+set promod_v1rc7.promod BlasterEnergyUsage 0
+; Tank health: the second line is for tanks that already stand on their pad
+set promod_v1rc7.promodTank Health 750
+set promod_v1rc7.promodTank healthMaximum 750
+set promod_v1rc7.promodDeployedCatapult Health 700
+; How much of a player's speed a thrown flag keeps is FlagInheritedVelocity in promod.ini
+
+; ---- Packs: the values in Merc's meta.ini, Dec 23, 2026
+; James kept ours for the shield's part while not active (0.13) and its recharge (16 seconds), and the repair pack's reach (3000) and its recharge (12 seconds).
+; Each has more than one line: promod decides it on the server, meta sends it to the players. Keep them the same.
+; Energy pack: strength of the boost
+set promod_v1rc7.promod EnergyBoost 500000
+set meta_cracked.PackReplication energy_boostImpulsePerSecond 500000
+set meta_cracked.PackReplication energy_boostImpulsePerSecond_TROC 500000
+set EquipmentClasses.PackEnergy boostImpulsePerSecond 500000
+; Shield pack: part of the damage it stops while active
+set promod_v1rc7.promod ShieldActive 0.7
+set meta_cracked.PackReplication shield_activeFractionDamageBlocked 0.7
+set EquipmentClasses.PackShield activeFractionDamageBlocked 0.7
+; Speed pack: seconds it lasts, and how much faster guns fire while it's active
+set promod_v1rc7.promod SpeedActiveDuration 3.8
+set meta_cracked.PackReplication speed_durationSeconds 3.8
+set EquipmentClasses.PackSpeed durationSeconds 3.8
+set promod_v1rc7.promod ActiveFireRate 1.8
+set meta_cracked.PackReplication speed_refireRateScale 1.8
+set EquipmentClasses.PackSpeed refireRateScale 1.8
+; Repair pack: how much it adds up with other repair packs
+set promod_v1rc7.promod RepairAccumulationScale 1
+set meta_cracked.PackReplication repair_accumulationScale 1
+set EquipmentClasses.PackRepair accumulationScale 1
+
+; ---- Ammo
+; How many shots each armor carries, from James, Dec 23, 2026. Change only the numbers after quantity=.
+; Blaster and energy blade use energy. The Burner is the plasma gun: promod itself gives it 25, 30 and 35 shots.
+; Light, medium, heavy:
+set promod_v1rc7.promodArmorLight AllowedWeapons ((typeClass=None,quantity=0),(typeClass=Class'EquipmentClasses.WeaponSpinfusor',quantity=25),(typeClass=Class'EquipmentClasses.WeaponSniperRifle',quantity=10),(typeClass=Class'EquipmentClasses.WeaponGrenadeLauncher',quantity=15),(typeClass=Class'EquipmentClasses.WeaponRocketPod',quantity=80),(typeClass=Class'EquipmentClasses.WeaponBlaster',quantity=0),(typeClass=Class'EquipmentClasses.WeaponGrappler',quantity=12),(typeClass=Class'EquipmentClasses.WeaponBurner',quantity=0),(typeClass=Class'EquipmentClasses.WeaponChaingun',quantity=50))
+set promod_v1rc7.promodArmorMedium AllowedWeapons ((typeClass=None,quantity=0),(typeClass=Class'EquipmentClasses.WeaponSpinfusor',quantity=30),(typeClass=Class'EquipmentClasses.WeaponBuckler',quantity=1),(typeClass=Class'EquipmentClasses.WeaponGrenadeLauncher',quantity=22),(typeClass=Class'EquipmentClasses.WeaponRocketPod',quantity=104),(typeClass=Class'EquipmentClasses.WeaponBlaster',quantity=0),(typeClass=Class'EquipmentClasses.WeaponGrappler',quantity=18),(typeClass=Class'EquipmentClasses.WeaponBurner',quantity=0),(typeClass=Class'EquipmentClasses.WeaponChaingun',quantity=200))
+set promod_v1rc7.promodArmorHeavy AllowedWeapons ((typeClass=None,quantity=0),(typeClass=Class'EquipmentClasses.WeaponSpinfusor',quantity=40),(typeClass=Class'EquipmentClasses.WeaponMortar',quantity=22),(typeClass=Class'EquipmentClasses.WeaponGrenadeLauncher',quantity=25),(typeClass=Class'EquipmentClasses.WeaponRocketPod',quantity=128),(typeClass=Class'EquipmentClasses.WeaponBlaster',quantity=0),(typeClass=Class'EquipmentClasses.WeaponGrappler',quantity=33),(typeClass=Class'EquipmentClasses.WeaponBurner',quantity=0),(typeClass=Class'EquipmentClasses.WeaponChaingun',quantity=300))

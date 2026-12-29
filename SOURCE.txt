@@ -1,0 +1,20 @@
+Tribes Server Host - source
+===========================
+C# for .NET Framework 4.8 (WinForms), written to C# 5 so the compiler that's part
+of Windows can build it.
+
+Build on Windows: double-click build.bat (uses %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe).
+Build elsewhere:  pwsh tools/build.ps1 -RefDir <.NET 4.8 reference assemblies>  (Roslyn inside PowerShell 7)
+
+src\Program.cs         start-up and the command-line modes (--run, --check, ...)
+src\Engine.cs          runs and watches the server: a line-by-line port of server.ps1 from our live servers
+src\DownloadServer.cs  the fast-download web server (port of downloads.ps1)
+src\ServerCopy.cs      the separate server copy (what's left out, free-space check)
+src\Startup.cs         start-with-Windows task and firewall rules (the only admin step)
+src\Payload.cs         puts the built-in mods and settings into the server folder
+src\Cleanup.cs         keeps packages the server doesn't use (client HUD add-ons, promod in Vanilla) out of Program\Bin
+src\MainForm.cs        the window
+src\Logo.cs, TvStyle.cs  the look shared with the Tribes Vengeance Checkup tool
+payload\mods           our server mods, embedded in the .exe as they are
+payload\settings       the settings templates from the live servers, embedded too
+tools\MakeIcon.cs      draws app.ico from Logo.cs

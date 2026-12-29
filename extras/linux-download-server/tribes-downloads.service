@@ -1,0 +1,13 @@
+[Unit]
+Description=Tribes: Vengeance mod and map downloads (TCP 7780)
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/tribes-downloads/serve.py
+Restart=always
+RestartSec=3
+Nice=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
